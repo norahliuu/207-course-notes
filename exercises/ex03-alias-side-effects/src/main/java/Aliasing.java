@@ -39,7 +39,11 @@ public class Aliasing {
      * @param amount the value to add to each element
      */
     public static void addInPlace(int[] arr, int amount) {
-        // TODO: complete
+        int[] alias = arr; // create alias to arr, they share the same ID, refers to the same object 
+
+        for(int i=0; i < arr.length; i++){
+            alias[i] = alias[i] + amount;
+        }
     }
 
     /**
@@ -52,6 +56,12 @@ public class Aliasing {
      */
     public static int[] addCopy(int[] arr, int amount) {
         // TODO: complete
-        return new int[1];
+
+
+        int[] copy = new int[arr.length];
+        for(int i=0; i < arr.length; i++){
+            copy[i] = arr[i] + amount;
+        }   
+        return copy;
     }
 }
